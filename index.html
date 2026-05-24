@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus in Agro-Product Technology: IQF Freezing Rates</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0d9488 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased min-h-screen">
+
+    <header class="gradient-bg text-white shadow-md py-6 px-4 sm:px-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="bg-teal-500 text-xs font-semibold px-2.5 py-1 rounded-full uppercase tracking-wider">SFP: Agro Product Technology Application</span>
+                <h1 class="text-2xl sm:text-3xl font-bold mt-1">Mathematical Modeling in Food Processing</h1>
+            </div>
+            <div class="text-right text-sm text-teal-100">
+                <p>Focus Area: Individual Quick Freezing (IQF) Optimization</p>
+                <p class="font-mono text-xs mt-1">Status: Interactive Simulation Engine</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-8 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <section class="lg:col-span-1 space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-gray-100">
+                <h2 class="text-xl font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
+                    <span class="p-1.5 bg-blue-50 text-blue-600 rounded-lg">🔬</span> Bioscience Context
+                </h2>
+                <p class="text-gray-600 text-sm leading-relaxed mt-3">
+                    In the Malaysian agro-based industry, maintaining the quality of premium local fruits like Jackfruit (Nangka) or Durian during post-harvest processing is critical for export. 
+                </p>
+                <p class="text-gray-600 text-sm leading-relaxed mt-2">
+                    Using an <strong>Individual Quick Freezing (IQF)</strong> tunnel, engineers rapidly drop the core temperature of fruit flesh. Understanding the <strong>instantaneous rate of temperature change</strong>—derived via calculus—helps prevent cellular ice crystal damage, preserving structural texture and nutritional matrix integrity.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-gray-100">
+                <h2 class="text-xl font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
+                    <span class="p-1.5 bg-teal-50 text-teal-600 rounded-lg">📐</span> Calculus Formula
+                </h2>
+                <div class="mt-4 space-y-4">
+                    <div>
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Core Temperature Function $T(t)$</span>
+                        <div class="bg-gray-900 text-teal-400 font-mono text-sm p-3 rounded-lg mt-1 overflow-x-auto shadow-inner">
+                            T(t) = 25 &bull; e<sup>-0.12t</sup> - 18
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Models Newton's Law of Cooling toward an IQF blast benchmark ambient target of -18°C.</p>
+                    </div>
+                    <div>
+                        <span class="text-xs font-semibold text-gray-400 uppercase tracking-wider">First Derivative $T'(t)$ (Rate of Change)</span>
+                        <div class="bg-gray-900 text-rose-400 font-mono text-sm p-3 rounded-lg mt-1 overflow-x-auto shadow-inner">
+                            T'(t) = -3.0 &bull; e<sup>-0.12t</sup>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Derived using the Chain Rule. Represents the exact freezing velocity at any specific second ($t$).</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-gray-100">
+                <h2 class="text-xl font-bold text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
+                    <span class="p-1.5 bg-purple-50 text-purple-600 rounded-lg">📊</span> Reference Guidelines
+                </h2>
+                <ul class="text-xs text-gray-600 space-y-2 mt-3">
+                    <li class="flex items-start gap-1">
+                        <span class="text-purple-500">•</span>
+                        <span><strong>National Agrofood Policy 2.0 (NAP 2.0):</strong> Focuses on high-value agro-food engineering chains across Malaysia.</span>
+                    </li>
+                    <li class="flex items-start gap-1">
+                        <span class="text-purple-500">•</span>
+                        <span><strong>MARDI Food Technology Processing Guidelines:</strong> Industry baseline metrics for freezing parameters of tropical crops.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="lg:col-span-2 space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-gray-100">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-gray-100 pb-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">IQF Freezing Profile Kinetic Animation</h2>
+                        <p class="text-xs text-gray-500">Click anywhere directly on the plot line curve to capture calculus metrics at that runtime coordinate.</p>
+                    </div>
+                    <button id="resetAnimationBtn" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-medium rounded-lg transition-colors cursor-pointer">
+                        Replay Profile
+                    </button>
+                </div>
+                
+                <div class="relative mt-6 w-full h-72 sm:h-96">
+                    <canvas id="freezingChart"></canvas>
+                </div>
+            </div>
+
+            <div id="resultTerminal" class="bg-gray-900 text-white p-6 rounded-2xl shadow-lg transition-all duration-300 opacity-60">
+                <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+                    <h3 class="text-md font-bold tracking-wide text-teal-400 font-mono uppercase flex items-center gap-2">
+                        <span class="inline-block w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span> Calculus Processing Terminal
+                    </h3>
+                    <span class="text-xs font-mono text-gray-500">Event Listener Output</span>
+                </div>
+                
+                <div id="terminalPrompt" class="py-8 text-center text-gray-400 font-mono text-sm">
+                    ⚡ Click on a data point on the graph above to compute the derivative.
+                </div>
+
+                <div id="terminalData" class="hidden space-y-4 mt-4 font-mono text-sm animate-fadeIn">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-gray-950 p-4 rounded-xl border border-gray-800">
+                        <div>
+                            <span class="text-gray-500 text-xs block">Process Time ($t$)</span>
+                            <span id="outputTime" class="text-white font-bold text-lg">0.0s</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-500 text-xs block">Core Temp ($T$)</span>
+                            <span id="outputTemp" class="text-teal-400 font-bold text-lg">0.0°C</span>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1">
+                            <span class="text-gray-500 text-xs block">Derivative Value ($T'$)</span>
+                            <span id="outputDerivative" class="text-rose-400 font-bold text-lg">0.0°C/s</span>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-teal-400 font-bold text-xs block uppercase tracking-wider mb-1">💡 Layman Insights Summary:</span>
+                        <p id="outputInsight" class="text-gray-300 text-sm leading-relaxed bg-gray-950 p-3 rounded-lg border border-gray-800"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="max-w-6xl mx-auto border-t border-gray-200 mt-12 py-6 px-4 text-center text-xs text-gray-400">
+        Engineered for precision agrofood process control parameters. Powered by Chart.js.
+    </footer>
+
+    <script>
+        // Mathematical Constants derived from realistic MARDI fruit quick freezing operations
+        const k = 0.12;       // Freezing cooling coefficient constant
+        const initialT = 25;  // Initial room temp of harvested fruit flesh in Malaysia (°C)
+        const ambientT = -18; // Operating ambient temperature parameter of industrial IQF freezing equipment
+
+        // Generate synthetic chronological dataset (Time context from 0 to 35 seconds)
+        const timeData = Array.from({length: 36}, (_, i) => i);
+        const tempValues = timeData.map(t => parseFloat((initialT * Math.exp(-k * t) + ambientT).toFixed(2)));
+
+        // Core Functions definitions
+        function calculateTemperature(t) {
+            return initialT * Math.exp(-k * t) + ambientT;
+        }
+
+        function calculateDerivative(t) {
+            // Derivative Formula: T'(t) = -k * initialT * e^(-k * t)
+            return -k * initialT * Math.exp(-k * t);
+        }
+
+        // Setup ChartJS Ecosystem context
+        const ctx = document.getElementById('freezingChart').getContext('2d');
+        let freezingChart;
+
+        function initializeChart() {
+            if (freezingChart) freezingChart.destroy();
+            
+            freezingChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: timeData,
+                    datasets: [{
+                        label: 'Fruit Core Temperature T(t)',
+                        data: tempValues,
+                        borderColor: '#0d9488',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#1e3a8a',
+                        pointHoverRadius: 8,
+                        pointHoverBackgroundColor: '#f43f5e',
+                        pointHoverBorderColor: '#ffffff',
+                        fill: false,
+                        tension: 0.2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Processing Freezing Duration (Seconds)', font: { weight: 'bold' } },
+                            grid: { color: '#f3f4f6' }
+                        },
+                        y: {
+                            title: { display: true, text: 'Internal Thermal Target (°C)', font: { weight: 'bold' } },
+                            grid: { color: '#f3f4f6' },
+                            suggestedMin: -20,
+                            suggestedMax: 30
+                        }
+                    },
+                    onClick: (event, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            const t = timeData[index];
+                            executeCalculusEngine(t);
+                        }
+                    }
+                }
+            });
+        }
+
+        // Interaction Terminal Calculation Handler
+        function executeCalculusEngine(timeSeconds) {
+            const calculatedTemp = calculateTemperature(timeSeconds);
+            const derivativeVal = calculateDerivative(timeSeconds);
+            
+            // UI Element binding updates
+            document.getElementById('terminalPrompt').classList.add('hidden');
+            const terminal = document.getElementById('resultTerminal');
+            const dataContainer = document.getElementById('terminalData');
+            
+            terminal.classList.remove('opacity-60');
+            terminal.classList.add('ring-2', 'ring-teal-400');
+            dataContainer.classList.remove('hidden');
+
+            document.getElementById('outputTime').innerText = `${timeSeconds}.0s`;
+            document.getElementById('outputTemp').innerText = `${calculatedTemp.toFixed(2)}°C`;
+            document.getElementById('outputDerivative').innerText = `${derivativeVal.toFixed(3)}°C/s`;
+
+            // Layman insight interpretive parser context
+            let insightStr = "";
+            const absoluteVelocity = Math.abs(derivativeVal);
+
+            if (timeSeconds === 0) {
+                insightStr = `Right at the start ($t = 0s$), the fruit is exposed to the blast chiller. The rate of cooling is at its maximum speed (-3.00°C per second). This rapid initial rate is vital to cross the latent heat crystallization zone instantly, preventing ice crystal expansion.`;
+            } else if (timeSeconds > 0 && timeSeconds <= 10) {
+                insightStr = `Between 1 to 10 seconds, the fruit core is dropping temperature extremely fast at around ${absoluteVelocity.toFixed(2)}°C every second. This high freezing velocity ensures the cellular structure of the fruit flesh remains perfectly locked without degrading juice content.`;
+            } else if (timeSeconds > 10 && timeSeconds <= 22) {
+                insightStr = `As processing reaches ${timeSeconds} seconds, the cooling rate slows down to ${absoluteVelocity.toFixed(2)}°C per second because the fruit's inner temperature is getting closer to the freezer air ambient value (-18°C).`;
+            } else {
+                insightStr = `At this stage ($t = ${timeSeconds}s$), the temperature slope is nearly flat (cooling speed has slowed right down to only ${absoluteVelocity.toFixed(2)}°C/s). The fruit core has successfully stabilized close to its storage target, finalizing the shock-freezing cycle.`;
+            }
+
+            document.getElementById('outputInsight').innerHTML = insightStr;
+        }
+
+        // Initialize script trigger listeners
+        document.getElementById('resetAnimationBtn').addEventListener('click', () => {
+            initializeChart();
+            document.getElementById('resultTerminal').classList.add('opacity-60');
+            document.getElementById('resultTerminal').classList.remove('ring-2', 'ring-teal-400');
+            document.getElementById('terminalData').classList.add('hidden');
+            document.getElementById('terminalPrompt').classList.remove('hidden');
+        });
+
+        // Bootstrap load sequence
+        window.onload = initializeChart;
+    </script>
+</body>
+</html>
